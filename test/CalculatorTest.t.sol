@@ -5,9 +5,7 @@ pragma solidity 0.8.35;
 import "../src/Calculator.sol";
 import "forge-std/Test.sol";
 
-
 contract CalculatorTest is Test {
-
     Calculator calculator;
     uint256 firstResult = 100;
     address owner = vm.addr(1);
@@ -29,8 +27,7 @@ contract CalculatorTest is Test {
         assert(owner_ == owner);
     }
 
-
-    function testCheckAddition() public{
+    function testCheckAddition() public {
         uint256 firstNumber_ = 10;
         uint256 secondNumber_ = 20;
 
@@ -39,7 +36,7 @@ contract CalculatorTest is Test {
         assert(result_ == firstNumber_ + secondNumber_);
     }
 
-    function testCheckSubtraction() public{
+    function testCheckSubtraction() public {
         uint256 firstNumber_ = 20;
         uint256 secondNumber_ = 10;
 
@@ -57,16 +54,16 @@ contract CalculatorTest is Test {
     }
 
     function testFuzzingSubtractionUnderflow(uint256 firstNumber_, uint256 secondNumber_) public {
-    vm.assume(firstNumber_ < secondNumber_);
-    vm.expectRevert();
-    calculator.subtraction(firstNumber_, secondNumber_);
+        vm.assume(firstNumber_ < secondNumber_);
+        vm.expectRevert();
+        calculator.subtraction(firstNumber_, secondNumber_);
     }
 
-    function testCheckMultiplier() public{
+    function testCheckMultiplier() public {
         uint256 firstNumber_ = 10;
         uint256 secondNumber_ = 20;
 
-        uint256 result_ = calculator.multiplier (firstNumber_, secondNumber_);
+        uint256 result_ = calculator.multiplier(firstNumber_, secondNumber_);
 
         assert(result_ == firstNumber_ * secondNumber_);
     }
@@ -76,8 +73,7 @@ contract CalculatorTest is Test {
         uint256 secondNumber_ = 115792089237316195423570985008687907853269984665640564039457584007913129639934;
 
         vm.expectRevert();
-        calculator.multiplier (firstNumber_, secondNumber_);
-
+        calculator.multiplier(firstNumber_, secondNumber_);
     }
 
     function testIfNotAdminCallsDivisionRevert() public {
@@ -87,7 +83,6 @@ contract CalculatorTest is Test {
         uint256 secondNumber_ = 10;
         vm.expectRevert();
         calculator.division(firstNumber_, secondNumber_);
-
 
         vm.stopPrank();
     }
@@ -127,6 +122,4 @@ contract CalculatorTest is Test {
         vm.stopPrank();
     }
 }
-
-
 
